@@ -7,7 +7,7 @@ public class Main {
     public static void main(String[] args) {
 
         Scanner scanner = new Scanner(System.in);
-        ArrayList<String> taches = new ArrayList<>();
+        ArrayList<Tache> taches = new ArrayList<>();
 
         int choix;
 
@@ -24,10 +24,104 @@ public class Main {
             choix = scanner.nextInt();
             scanner.nextLine();
 
+            switch (choix) {
+
+                case 1:
+                    System.out.print("Entrez le nom de votre tâche : ");
+                    String nouvelleTache = scanner.nextLine();
+
+                    taches.add(new Tache(nouvelleTache));
+
+                    System.out.println("Tâche ajoutée avec succès !");
+                    break;
+                case 2:
+                    if (taches.isEmpty()) {
+                        System.out.println("Aucune tâche enregistrée.");
+                    } else {
+                        System.out.println("\n===== LISTE DES TACHES =====");
+
+                        for (int i = 0; i < taches.size(); i++) {
+                            System.out.println((i + 1) + ". " + taches.get(i));
+                        }
+                    }
+                    break;
+
+                case 3:
+                    if (taches.isEmpty()) {
+                        System.out.println("Aucune tâche à supprimer.");
+                    } else {
+                        System.out.println("===== LISTE DES TACHES =====");
+
+                        for (int i = 0; i < taches.size(); i++) {
+                            System.out.println((i + 1) + ". " + taches.get(i));
+                        }
+
+                        System.out.print("Numéro de la tâche à supprimer : ");
+                        int numero = Integer.parseInt(scanner.nextLine());
+
+                        if (numero >= 1 && numero <= taches.size()) {
+                            taches.remove(numero - 1);
+                            System.out.println("Tâche supprimée avec succès !");
+                        } else {
+                            System.out.println("Numéro invalide.");
+                        }
+                    }
+                    break;
+
+                case 4:
+                    if (taches.isEmpty()) {
+                        System.out.println("Aucune tâche à terminer.");
+                    } else {
+                        System.out.println("===== LISTE DES TACHES =====");
+
+                        for (int i = 0; i < taches.size(); i++) {
+                            System.out.println((i + 1) + ". " + taches.get(i));
+                        }
+
+                        System.out.print("Numéro de la tâche à terminer : ");
+                        int numero = Integer.parseInt(scanner.nextLine());
+
+                        if (numero >= 1 && numero <= taches.size()) {
+                            taches.get(numero - 1).terminer();
+                            System.out.println("Tâche terminée avec succès !");
+                        } else {
+                            System.out.println("Numéro invalide.");
+                        }
+                    }
+                    break;
+
+                case 5:
+                    if (taches.isEmpty()) {
+                        System.out.println("Aucune tâche à rechercher.");
+                    } else {
+                        System.out.print("Entrez le nom de la tâche à rechercher : ");
+                        String recherche = scanner.nextLine();
+
+                        boolean trouvee = false;
+
+                        for (int i = 0; i < taches.size(); i++) {
+                            if (taches.get(i).getNom().toLowerCase().contains(recherche.toLowerCase())) {
+                                System.out.println((i + 1) + ". " + taches.get(i));
+                                trouvee = true;
+                            }
+                        }
+
+                        if (!trouvee) {
+                            System.out.println("Aucune tâche correspondante trouvée.");
+                        }
+                    }
+                    break;
+
+                case 0:
+                    System.out.println("Au revoir !");
+                    break;
+
+                default:
+                    System.out.println("Choix invalide.");
+            }
+
         } while (choix != 0);
 
-        System.out.println("Au revoir !");
         scanner.close();
     }
 }
-
