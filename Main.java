@@ -21,8 +21,8 @@ public class Main {
             System.out.println("0. Quitter");
             System.out.print("Votre choix : ");
 
-            choix = scanner.nextInt();
-            scanner.nextLine();
+            choix = lireEntier(scanner);
+
 
             switch (choix) {
 
@@ -57,7 +57,7 @@ public class Main {
                         }
 
                         System.out.print("Numéro de la tâche à supprimer : ");
-                        int numero = Integer.parseInt(scanner.nextLine());
+                        int numero = lireEntier(scanner);
 
                         if (numero >= 1 && numero <= taches.size()) {
                             taches.remove(numero - 1);
@@ -123,5 +123,17 @@ public class Main {
         } while (choix != 0);
 
         scanner.close();
+    }
+
+    public static int lireEntier(Scanner scanner) {
+        while (true) {
+            String saisie = scanner.nextLine();
+
+            try {
+                return Integer.parseInt(saisie.trim());
+            } catch (NumberFormatException e) {
+                System.out.print("Saisie invalide. Entrez un nombre : ");
+            }
+        }
     }
 }
