@@ -6,12 +6,11 @@ Ce projet consiste à développer un gestionnaire de tâches en Java. Il s'agit 
 
 ## 2. Objectifs
 
-Les objectifs de ce projet sont :
 - Mettre en pratique les bases de la programmation Java.
 - Utiliser la programmation orientée objet.
 - Manipuler des collections avec `ArrayList`.
 - Gérer les interactions avec l'utilisateur à l'aide de `Scanner`.
-- Découvrir l'utilisation de Git et GitHub pour suivre les différentes versions d'un projet informatique.
+- Découvrir Git et GitHub pour suivre les différentes versions d'un projet informatique.
 
 ## 3. Fonctionnalités
 
@@ -24,45 +23,69 @@ L'application propose les fonctionnalités suivantes :
 5. **Rechercher une tâche** : retrouver une tâche à partir de son nom.
 6. **Quitter** : fermer l'application.
 
-L'application gère également les saisies incorrectes afin d'éviter les erreurs lors de l'utilisation du programme.
+Le programme gère également les saisies incorrectes afin d'éviter les erreurs lors de son utilisation.
 
 ## 4. Technologies utilisées
 
 - **Java 21** : langage de programmation.
+- **JDK 21** : environnement de développement utiliser pour pour compiler et exécuter mon programme. Il fournit les commandes javac et java pour lancer le Main.
 - **ArrayList** : stockage des tâches.
 - **Scanner** : lecture des saisies utilisateur.
 - **Visual Studio Code** : environnement de développement.
-- **Git** : gestion des versions du projet.
+- **Git** : gestion des versions.
 - **GitHub** : hébergement du dépôt et suivi des modifications.
 
 ## 5. Organisation des fichiers
 
-- `Main.java` : contient le programme principal et le menu interactif.
-- `Tache.java` : définit la classe Tache et ses attributs et méthodes.
-- `.gitignore` : permet d'exclure les fichiers compilés `.class` du suivi Git.
-- `README.md` : présente le projet et explique son fonctionnement.
+```text
+GestionnaireTaches/
+├── src/
+│   ├── Main.java
+│   └── Tache.java
+├── README.md
+└── .gitignore
+```
+
+- `Main.java` : programme principal et menu interactif.
+- `Tache.java` : classe représentant une tâche.
+- `.gitignore` : exclusion des fichiers compilés `.class`.
+- `README.md` : documentation du projet.
 
 ## 6. Installation et exécution
 
 ### Prérequis
 
-- Installer le JDK Java 21 ou une version compatible.
+- Installer le JDK Java 21 pour pouvoir compiler les fichiers sources ainsi que pour pouvoir exécuter le programme
 - Disposer d'un terminal ou de Visual Studio Code.
+
+### Récupération du projet
+
+Cloner le dépôt GitHub :
+
+```bash
+git clone https://github.com/augustinbayard-cmyk/GestionnaireTaches.git
+```
+
+Se placer dans le dossier du projet :
+
+```bash
+cd GestionnaireTaches
+```
 
 ### Compilation
 
-Depuis le dossier du projet, exécuter :
+Depuis la racine du projet, exécuter :
 
 ```bash
-javac Main.java Tache.java
+javac src/Main.java src/Tache.java
 ```
 
 ### Exécution
 
-Lancer ensuite le programme avec :
+Lancer le programme avec :
 
 ```bash
-java Main
+java -cp src Main
 ```
 
 ## 7. Gestion du projet avec Git et GitHub
