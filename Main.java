@@ -12,7 +12,7 @@ public class Main {
         int choix;
 
         do {
-            System.out.println("\n===== GESTIONNAIRE DE TACHES =====");
+            System.out.println("\n GESTIONNAIRE DE TACHES ");
             System.out.println("1. Ajouter une tâche");
             System.out.println("2. Afficher les tâches");
             System.out.println("3. Supprimer une tâche");
@@ -38,7 +38,7 @@ public class Main {
                     if (taches.isEmpty()) {
                         System.out.println("Aucune tâche enregistrée.");
                     } else {
-                        System.out.println("\n===== LISTE DES TACHES =====");
+                        System.out.println("\n LISTE DES TACHES ");
 
                         for (int i = 0; i < taches.size(); i++) {
                             System.out.println((i + 1) + ". " + taches.get(i));
@@ -50,7 +50,8 @@ public class Main {
                     if (taches.isEmpty()) {
                         System.out.println("Aucune tâche à supprimer.");
                     } else {
-                        System.out.println("===== LISTE DES TACHES =====");
+                        System.out.println(" LISTE DES TACHES ");
+                        System.out.println("");
 
                         for (int i = 0; i < taches.size(); i++) {
                             System.out.println((i + 1) + ". " + taches.get(i));
@@ -72,7 +73,8 @@ public class Main {
                     if (taches.isEmpty()) {
                         System.out.println("Aucune tâche à terminer.");
                     } else {
-                        System.out.println("===== LISTE DES TACHES =====");
+                        System.out.println("LISTE DES TACHES");
+                        System.out.println("");
 
                         for (int i = 0; i < taches.size(); i++) {
                             System.out.println((i + 1) + ". " + taches.get(i));
@@ -113,11 +115,11 @@ public class Main {
                     break;
 
                 case 0:
-                    System.out.println("Au revoir !");
+                    System.out.println("Test termine");
                     break;
 
                 default:
-                    System.out.println("Choix invalide.");
+                    System.out.println("votre choix est invalide.");
             }
 
         } while (choix != 0);
